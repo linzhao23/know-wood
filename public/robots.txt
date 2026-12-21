@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://know-wood.1159882124.workers.dev/sitemap.xml

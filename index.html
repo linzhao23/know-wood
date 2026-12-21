@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>认识木工 · 从一棵树到一张凳 | Know Wood</title>
+  <meta name="description" content="一场滚动的木工之旅：从一棵树开始，经过伐木、开料、干燥、弹线、锯刨凿、榫卯、组装、打磨，最终变成一张明式方凳。可交互的 3D 榫卯拆解，带你认识中国传统木作。" />
+  <meta name="theme-color" content="#f3ede1" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="canonical" href="https://know-wood.1159882124.workers.dev/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="认识木工 · Know Wood" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:url" content="https://know-wood.1159882124.workers.dev/" />
+  <meta property="og:title" content="认识木工 · 从一棵树到一张凳" />
+  <meta property="og:description" content="伐木、开料、干燥、榫卯、打磨——滚动看一棵树如何变成一张明式方凳。" />
+  <meta property="og:image" content="https://know-wood.1159882124.workers.dev/images/01-tree.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="认识木工 · 从一棵树到一张凳" />
+  <meta name="twitter:description" content="伐木、开料、干燥、榫卯、打磨——滚动看一棵树如何变成一张明式方凳。" />
+  <meta name="twitter:image" content="https://know-wood.1159882124.workers.dev/images/01-tree.jpg" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "认识木工 · 从一棵树到一张凳",
+    "alternateName": "Know Wood",
+    "url": "https://know-wood.1159882124.workers.dev/",
+    "inLanguage": "zh-CN",
+    "description": "一场滚动的木工之旅：从一棵树开始，经过伐木、开料、干燥、弹线、锯刨凿、榫卯、组装、打磨，最终变成一张明式方凳。",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "All",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "CNY"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#prologue">跳到正文</a>
+
+  <!-- 章节导航 -->
+  <nav class="chapter-nav" aria-label="章节导航">
+    <ol>
+      <li><a href="#prologue" data-label="一棵树">序</a></li>
+      <li><a href="#felling" data-label="伐木">壹</a></li>
+      <li><a href="#sawing" data-label="开料">贰</a></li>
+      <li><a href="#drying" data-label="干燥">叁</a></li>
+      <li><a href="#marking" data-label="选料弹线">肆</a></li>
+      <li><a href="#shaping" data-label="锯刨凿">伍</a></li>
+      <li><a href="#joinery" data-label="榫卯">陆</a></li>
+      <li><a href="#assembly" data-label="组装">柒</a></li>
+      <li><a href="#finishing" data-label="打磨饰面">捌</a></li>
+      <li><a href="#finale" data-label="一张方凳">终</a></li>
+    </ol>
+  </nav>
+  <div class="progress" aria-hidden="true"><span></span></div>
+
+  <!-- 封面 -->
+  <header class="hero">
+    <img class="hero-img" src="/images/01-tree.jpg" alt="工笔画：山坡上一棵老树" fetchpriority="high" />
+    <div class="hero-title">
+      <h1>认识木工</h1>
+      <p class="hero-sub">从一棵树，到一张凳</p>
+      <p class="hero-en">Know Wood · From Tree to Stool</p>
+      <svg class="seal-svg" viewBox="0 0 100 100" aria-hidden="true">
+        <defs>
+          <filter id="seal-carve-hero" x="-6%" y="-6%" width="112%" height="112%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.085" numOctaves="3" seed="7" result="n" />
+            <feDisplacementMap in="SourceGraphic" in2="n" scale="2.6" xChannelSelector="R" yChannelSelector="G" />
+          </filter>
+        </defs>
+        <g filter="url(#seal-carve-hero)">
+          <rect x="7" y="7" width="86" height="86" rx="5" fill="#a82e21" />
+          <g stroke="#f3ede1" stroke-width="6.8" stroke-linecap="round" stroke-linejoin="round" fill="none">
+            <path d="M 50 18 L 50 82" />
+            <path d="M 21 24 C 22 44, 35 46.5, 50 46.5 C 65 46.5, 78 44, 79 24" />
+            <path d="M 21 79 C 22 58, 35 54.5, 50 54.5 C 65 54.5, 78 58, 79 79" />
+          </g>
+          <g fill="#f3ede1" opacity="0.58">
+            <ellipse cx="10" cy="29" rx="1.6" ry="2.2" />
+            <ellipse cx="91" cy="66" rx="1.4" ry="2.0" />
+            <ellipse cx="72" cy="9" rx="2.1" ry="1.3" />
+            <ellipse cx="26" cy="91" rx="2.0" ry="1.3" />
+            <circle cx="86" cy="20" r="1.2" />
+            <circle cx="16" cy="82" r="1.3" />
+            <circle cx="34" cy="14" r="1.0" />
+            <circle cx="66" cy="86" r="1.1" />
+          </g>
+        </g>
+      </svg>
+    </div>
+    <p class="scroll-cue" aria-hidden="true">向下滚动 · 开始旅程</p>
+  </header>
+
+  <main>
+    <!-- 序 -->
+    <section class="chapter" id="prologue" data-side="left">
+      <div class="chapter-inner">
+        <div class="text">
+          <p class="ch-num">序 <span>Prologue</span></p>
+          <h2>一张凳子，<br />始于一棵树</h2>
+          <p>在成为家具之前，木头曾是一棵活着的树。它每年长出一圈新的木质，在横截面上留下<b>年轮</b>。靠近树皮的浅色部分叫<b>边材</b>，仍在输送水分；中心颜色较深的部分叫<b>心材</b>，细胞已停止工作，沉积了树脂、单宁等物质，因此更耐腐、更稳定——讲究的明式家具，用的正是心材。</p>
+          <details>
+            <summary>深入一点</summary>
+            <ul>
+              <li><b>年轮</b>由早材和晚材组成：春天长得快，细胞大而色浅；夏秋长得慢，细胞小而致密、色深。一浅一深，就是一年。</li>
+              <li><b>硬木与软木</b> <i>Hardwood / Softwood</i> 是植物学分类，不是硬度：硬木指阔叶树（榆、榉、核桃、花梨），软木指针叶树（松、杉、柏）。极轻的轻木（巴尔沙木）在分类上也属于「硬木」。</li>
+              <li>明清所说的「硬木家具」多指黄花梨、紫檀、鸡翅木、铁力木等珍贵木材；北方民间常用榆木、江南常用榉木，称为「柴木家具」。</li>
+            </ul>
+          </details>
+        </div>
+        <figure class="diagram">
+          <svg viewBox="0 0 420 420" role="img" aria-label="树干横截面示意图：树皮、形成层、边材、心材、髓心">
+            <defs>
+              <radialGradient id="heart" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#a5703f" />
+                <stop offset="100%" stop-color="#8a5a32" />
+              </radialGradient>
+            </defs>
+            <g transform="translate(190 210)">
+              <circle r="168" fill="#5b4a3a" />
+              <circle r="156" fill="#e7cf9f" />
+              <circle r="152" fill="none" stroke="#c9a86f" stroke-width="2" />
+              <circle r="110" fill="url(#heart)" />
+              <g class="rings" fill="none" stroke="#3b2a1c" stroke-opacity=".35">
+                <circle r="148" /><circle r="138" /><circle r="127" /><circle r="118" />
+                <circle r="102" /><circle r="92" /><circle r="80" /><circle r="69" />
+                <circle r="57" /><circle r="46" /><circle r="35" /><circle r="25" /><circle r="15" />
+              </g>
+              <circle r="5" fill="#2a1d12" />
+            </g>
+            <g class="labels" font-size="15" fill="#1f1d1a">
+              <line x1="350" y1="70" x2="300" y2="96" /><text x="354" y="68">树皮</text><text x="354" y="84" class="en">Bark</text>
+              <line x1="352" y1="148" x2="340" y2="160" /><text x="356" y="140">形成层</text><text x="356" y="156" class="en">Cambium</text>
+              <line x1="352" y1="232" x2="328" y2="232" /><text x="356" y="228">边材</text><text x="356" y="244" class="en">Sapwood</text>
+              <line x1="352" y1="314" x2="250" y2="270" /><text x="356" y="312">心材</text><text x="356" y="328" class="en">Heartwood</text>
+              <line x1="352" y1="390" x2="192" y2="213" /><text x="356" y="390">髓心</text><text x="356" y="406" class="en">Pith</text>
+            </g>
+          </svg>
+          <figcaption>树干横截面</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 壹 伐木 -->
+    <section class="chapter has-bg" id="felling" data-side="left">
+      <img class="bg" src="/images/04-felling.jpg" alt="工笔画：冬日山坡上两位匠人合力伐木" loading="lazy" />
+      <div class="chapter-inner">
+        <div class="text">
+          <p class="ch-num">壹 · 伐木 <span>Felling</span></p>
+          <h2>仲冬斩阳木</h2>
+          <blockquote>仲冬斩阳木，仲夏斩阴木。<cite>——《周礼·地官·山虞》</cite></blockquote>
+          <p>古人伐木讲究时令。冬天树木进入休眠，树液流动缓慢，木材里的水分和糖分都比生长季少。这样的木头干燥时不容易开裂、发霉，也不招虫蛀。时至今日，许多匠人和林场依然偏爱在秋冬采伐。</p>
+          <details>
+            <summary>深入一点</summary>
+            <ul>
+              <li>东汉郑玄注：「阳木，生山南者；阴木，生山北者。冬斩阳，夏斩阴，坚濡调。」意思是按树木的向阳背阴选择采伐季节，让木材软硬适中。</li>
+              <li>刚伐下的「生材」含水率很高，常超过 50%，有的树种甚至超过 100%——木材含水率以绝干木材重量为基准计算，所以可以超过 100%。</li>
+              <li>原木过去多靠水运：扎成木排顺江而下，称为「放排」。明代营建宫殿所需的楠木，从四川、湖广、贵州的深山采伐后经水路运往北京，史称「皇木采办」。</li>
+            </ul>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 贰 开料 -->
+    <section class="chapter has-bg" id="sawing" data-side="right">
+      <img class="bg" src="/images/02-sawing.jpg" alt="工笔画：两位匠人用大框锯顺着原木长度方向解板" loading="lazy" />
+      <div class="chapter-inner">
+        <div class="text">
+          <p class="ch-num">贰 · 开料 <span>Sawing</span></p>
+          <h2>一锯下去，<br />纹理已定</h2>
+          <p>原木要先锯成板材，这一步叫「开料」，也叫「解板」。同一根木头，下锯的位置不同，板面的纹理和性格就完全不同：沿年轮切线方向锯，得到<b>弦切板</b> <i>Plain-sawn</i>，板面是层层叠叠的山纹；沿半径方向锯，得到<b>径切板</b> <i>Quarter-sawn</i>，纹理是一条条平行的直线。</p>
+          <details>
+            <summary>深入一点</summary>
+            <ul>
+              <li><b>弦切</b>：出材率高，花纹华丽，但干燥时更容易翘曲成瓦片状。</li>
+              <li><b>径切</b>：纹理笔直、尺寸稳定，适合腿足等要求不变形的部件，但出材率低、价格更高。</li>
+              <li>木材各方向的收缩率不同：弦向约为径向的 1.5–2 倍，顺纹方向几乎不收缩。这种「各向异性」正是板材翘曲的根源——下一章就能看到。</li>
+              <li>传统开大料靠两人对拉的大框锯：原木斜架在木架上，一人站高处、一人站低处，沿着弹好的墨线一来一回，一天也解不了几块板。</li>
+            </ul>
+          </details>
+        </div>
+      </div>
+      <div class="lab" id="lab-sawing">
+        <p class="lab-title">实验台 · 拖动切割线 <span>在原木截面上上下拖动，看看锯出来的板子长什么样</span></p>
+        <div class="lab-body saw-lab">
+          <div class="saw-log">
+            <canvas class="saw-end" width="360" height="360" aria-label="原木端面，可拖动切割位置"></canvas>
+          </div>
+          <div class="saw-result">
+            <canvas class="saw-face" width="640" height="220" aria-label="锯出的板面纹理"></canvas>
+            <div class="saw-info">
+              <p class="saw-type">径切板 <span>Quarter-sawn</span></p>
+              <p class="saw-desc"></p>
+              <dl class="saw-stats">
+                <div><dt>板宽</dt><dd class="stat-width"></dd></div>
+                <div><dt>稳定性</dt><dd class="stat-stable"></dd></div>
+              </dl>
+            </div>
+            <label class="range">
+              <span>切割位置</span>
+              <input type="range" class="saw-range" min="0" max="100" value="8" aria-label="切割位置：离树心的距离" />
+              <span class="range-ends"><i>过树心</i><i>靠树皮</i></span>
+            </label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 叁 干燥 -->
+    <section class="chapter has-bg" id="drying" data-side="left">
+      <img class="bg" src="/images/05-drying.jpg" alt="工笔画：通风木棚下垫条叠放自然风干的板材" loading="lazy" />
+      <div class="chapter-inner">
+        <div class="text">
+          <p class="ch-num">叁 · 干燥 <span>Drying</span></p>
+          <h2>等木头静下来</h2>
+          <p>新锯的板材里含有大量水分。水分蒸发时木头会收缩，如果收缩不均，就会开裂、翘曲。所以板材必须慢慢干燥，直到<b>含水率</b> <i>Moisture Content</i> 与使用环境相当——家具用材一般在 8%–12% 之间。传统做法是自然风干：板材之间垫上木条通风，堆在阴凉处，一放就是一两年甚至更久；现代则多用干燥窑，几周即可完成。</p>
+          <details>
+            <summary>深入一点</summary>
+            <ul>
+              <li><b>纤维饱和点</b> <i>Fiber Saturation Point</i>：约 30%。高于它时，失去的是细胞腔里的「自由水」，木头尺寸不变；低于它，细胞壁里的「结合水」开始流失，木头才真正收缩。</li>
+              <li>从湿材到绝干，常见木材弦向收缩约 6%–12%，径向约 3%–6%，顺纹只有 0.1%–0.3%。</li>
+              <li>板材两端水分散失最快，最容易开裂，所以常在端头涂蜡或油漆「封端」。</li>
+              <li>民间有「一寸板材风干一年」的经验说法，实际时间因树种、厚度和气候差别很大。</li>
+              <li>干透的木头仍会随空气湿度「呼吸」：吸湿膨胀，放湿收缩。好的家具结构必须给它留出活动余地——这正是榫卯要解决的问题。</li>
+            </ul>
+          </details>
+        </div>
+      </div>
+      <div class="lab" id="lab-drying">
+        <p class="lab-title">实验台 · 含水率 <span>拖动滑块让板材变干，观察它的端面</span></p>
+        <div class="lab-body dry-lab">
+          <canvas class="dry-canvas" width="640" height="360" aria-label="弦切板端面随含水率变化"></canvas>
+          <div class="dry-panel">
+            <p class="dry-mc"><span class="dry-mc-num">80</span><small>% 含水率</small></p>
+            <div class="water-bars">
+              <div><span>自由水</span><b><i class="bar-free"></i></b></div>
+              <div><span>结合水</span><b><i class="bar-bound"></i></b></div>
+            </div>
+            <p class="dry-status"></p>
+            <label class="range">
+              <span>含水率</span>
+              <input type="range" class="dry-range" min="0" max="74" value="0" step="1" aria-label="含水率" aria-valuetext="80%" />
+              <span class="range-ends"><i>湿</i><i>干</i></span>
+            </label>
+            <div class="toggle" role="radiogroup" aria-label="干燥方式">
+              <label><input type="radio" name="dry-mode" value="slow" checked /> 缓慢风干</label>
+              <label><input type="radio" name="dry-mode" value="fast" /> 急速烘烤</label>
+            </div>
+            <p class="lab-note">端面变形已放大约 3 倍，便于观察</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 肆 选料弹线 -->
+    <section class="chapter has-bg" id="marking" data-side="right">
+      <img class="bg" src="/images/06-marking.jpg" alt="工笔画：匠人用墨斗在木板上弹墨线，旁置曲尺与墨签" loading="lazy" />
+      <div class="chapter-inner">
+        <div class="text">
+          <p class="ch-num">肆 · 选料弹线 <span>Selecting &amp; Marking</span></p>
+          <h2>木受绳则直</h2>
+          <blockquote>木受绳则直，金就砺则利。<cite>——《荀子·劝学》</cite></blockquote>
+          <p>干透的板材进了工坊，匠人先「看料」：避开节疤、裂纹和虫眼，挑纹理顺直的做腿，花纹漂亮的做面心；同一件家具尽量取自同一根木头，让颜色和纹理彼此呼应。选定之后，用<b>墨斗</b>在木料上弹出一道笔直的墨线——后面的每一锯、每一刨，都以它为准。</p>
+          <details>
+            <summary>深入一点</summary>
+            <ul>
+              <li><b>墨斗</b> <i>Ink Line</i>：一头是盛墨的斗，一头是缠线的轮。线穿过浸了墨的丝绵，拉紧后一弹，木头上就留下一道墨线。相传为鲁班所创。</li>
+              <li>与墨斗配套的还有曲尺（角尺），用来画直角；以及竹片削成的「墨签」，用来写记号、画细线。</li>
+              <li>边材色浅、质松、易虫蛀，讲究的家具会尽量剔除。黄花梨的边材就几乎都要去掉。</li>
+              <li>弹线前先「排料」：把所有部件在木料上排布妥当，避开缺陷、减少浪费，也让纹理落在最好看的位置。</li>
+            </ul>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 伍 锯刨凿 -->
+    <section class="chapter has-bg" id="shaping" data-side="left">
+      <img class="bg" src="/images/03-workshop.jpg" alt="工笔画：工坊里的刨子、凿子、墨斗与一张明式方凳" loading="lazy" />
+      <div class="chapter-inner">
+        <div class="text">
+          <p class="ch-num">伍 · 锯刨凿 <span>Sawing, Planing, Chiseling</span></p>
+          <h2>顺木之性</h2>
+          <p>照着墨线，匠人先把木料锯成毛坯，再用<b>刨子</b>一层层刨削：先刨出一个平直的基准面，再刨出与它垂直的基准边，然后定厚、定宽，直到四面光洁方正。刨削要顺着纹理走——逆着纹理刨，木纤维会被撕起，留下坑洼，行话叫「戗茬」。最后用<b>凿子</b>凿出卯眼，用锯开出榫头。</p>
+          <details>
+            <summary>深入一点</summary>
+            <ul>
+              <li>中式刨子向前推，日本刨子向后拉。两种用法都能刨出薄如蝉翼的刨花。</li>
+              <li>长刨用来找平找直，短刨用来细修，线刨能刨出各种线脚——明式家具腿足上细细的「灯草线」，就是线刨的功夫。</li>
+              <li>榫头与卯眼讲究「不松不紧」：过松会晃，过紧会把卯眼撑裂。好的榫卯，试装时用手掌拍打就能推入。</li>
+            </ul>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 陆 榫卯 + 柒 组装：共享 3D 舞台 -->
+    <div class="stool-stage" id="stool-stage">
+      <div class="stool-sticky">
+        <canvas class="stool-canvas" aria-label="明式方凳 3D 模型，可拖动旋转"></canvas>
+        <div class="stool-loading">正在搭建方凳…</div>
+        <div class="joint-panel" hidden>
+          <div class="joint-list" role="tablist" aria-label="榫卯种类"></div>
+          <div class="joint-info" aria-live="polite">
+            <h3></h3>
+            <p></p>
+          </div>
+        </div>
+      </div>
+
+      <section class="chapter overlay" id="joinery" data-side="left">
+        <div class="text card">
+          <p class="ch-num">陆 · 榫卯 <span>Mortise &amp; Tenon</span></p>
+          <h2>凸者为榫，<br />凹者为卯</h2>
+          <p>榫卯是中国木作的灵魂：一个部件上做出凸起的「榫头」，另一个部件上凿出凹进的「卯眼」，两者咬合，不用一颗钉子就能把木头牢牢连在一起。继续向下滚动，看一张明式方凳怎样拆成 19 个部件。</p>
+        </div>
+      </section>
+      <section class="chapter overlay" id="joinery-explore" data-side="left">
+        <div class="text card">
+          <p class="ch-num">陆 · 榫卯 <span>Explore</span></p>
+          <h2>点一点，<br />看个究竟</h2>
+          <p>现在可以拖动旋转方凳。点击下方的榫卯名称，或直接点击某个部件，看看每一处接合是怎样设计的、为什么这样设计。</p>
+        </div>
+      </section>
+      <section class="chapter overlay" id="assembly" data-side="left">
+        <div class="text card">
+          <p class="ch-num">柒 · 组装 <span>Assembly</span></p>
+          <h2>不用一颗钉子</h2>
+          <p>部件做好后，先不上胶「试装」，检查每个榫卯是否严丝合缝；确认无误再拆开，在榫头上涂胶，按顺序敲合。传统用的是<b>鳔胶</b>——鱼鳔熬制的动物胶，粘力强，而且遇热会软化。这意味着几百年后，修复师可以加热拆开榫卯，更换损坏的部件，再重新组装。</p>
+          <details>
+            <summary>深入一点</summary>
+            <ul>
+              <li>组装讲究顺序：通常先把腿足与牙条、枨子组成框架，最后装上凳面。顺序错了，有的榫头就再也插不进去。</li>
+              <li>现代胶水大多不可逆，一旦粘死就难以无损拆修，所以文物修复至今仍坚持使用鳔胶。</li>
+              <li>只要木材干燥到位、榫卯做得好，一件家具可以使用几百年。许多明代家具至今仍能正常使用。</li>
+            </ul>
+          </details>
+        </div>
+      </section>
+    </div>
+
+    <!-- 捌 打磨与饰面 -->
+    <section class="chapter" id="finishing" data-side="left">
+      <div class="chapter-inner">
+        <div class="text">
+          <p class="ch-num">捌 · 打磨与饰面 <span>Sanding &amp; Finishing</span></p>
+          <h2>光从木里来</h2>
+          <p>组装好的凳子表面还很粗糙，布满刨痕和起毛的木纤维。匠人由粗到细一遍遍打磨——过去用的是一种叫<b>木贼</b>（锉草）的植物，茎秆里含有硅质，像天然的砂纸。磨到手感如丝绸，再擦蜡或上漆，木纹的光泽和层次才会从里面透出来。</p>
+          <details>
+            <summary>深入一点</summary>
+            <ul>
+              <li><b>砂纸目数</b> <i>Grit</i>：数字越大越细。常见顺序 80 → 120 → 180 → 240 → 320，每一级都要磨掉上一级留下的划痕，不能跳得太多。</li>
+              <li><b>烫蜡</b>：把蜂蜡涂在木器表面，加热使其熔化渗入木纹，再擦去浮蜡。北方硬木家具常用。</li>
+              <li><b>揩漆</b>：用生漆（漆树的汁液）反复薄擦、晾干，是苏作家具的代表工艺。生漆要在温暖潮湿的「荫房」里才能干透，接触皮肤还容易过敏，匠人称之为「漆咬」。</li>
+            </ul>
+          </details>
+        </div>
+      </div>
+      <div class="lab" id="lab-sanding">
+        <p class="lab-title">实验台 · 打磨 <span>按住鼠标（或手指）在木板上来回擦</span></p>
+        <div class="lab-body sand-lab">
+          <canvas class="sand-canvas" width="900" height="380" aria-label="可擦拭打磨的木板"></canvas>
+          <div class="sand-panel">
+            <p class="sand-grit"><small>当前砂纸</small><span class="grit-num">80</span><small>目</small></p>
+            <div class="grit-steps" aria-hidden="true"><i>80</i><i>120</i><i>180</i><i>240</i><i>320</i></div>
+            <p class="sand-status">表面粗糙，布满刨痕和毛刺</p>
+            <div class="sand-actions">
+              <button type="button" class="btn sand-wax" disabled>擦蜡</button>
+              <button type="button" class="btn ghost sand-reset">重来</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 终 -->
+    <section class="chapter finale" id="finale">
+      <div class="finale-inner">
+        <div class="text">
+          <p class="ch-num">终 <span>Epilogue</span></p>
+          <h2>一张方凳</h2>
+          <p>一棵树要生长几十年甚至上百年，板材要干燥一到数年，匠人还要花上几周，锯、刨、凿、拼、磨。一张看似简单的方凳，背后是一片森林的时间。下次坐下之前，不妨摸一摸它的纹理。</p>
+          <ul class="stats">
+            <li>
+              <div class="stat-val"><b>数十</b><small>年</small></div>
+              <span>树木生长</span>
+            </li>
+            <li>
+              <div class="stat-val"><b>1–3</b><small>年</small></div>
+              <span>自然干燥</span>
+            </li>
+            <li>
+              <div class="stat-val"><b>19</b><small>件</small></div>
+              <span>木作部件</span>
+            </li>
+            <li>
+              <div class="stat-val"><b>0</b><small>颗</small></div>
+              <span>金属钉子</span>
+            </li>
+          </ul>
+        </div>
+        <div class="finale-3d">
+          <canvas class="finale-canvas" aria-label="完整的明式方凳 3D 模型，可拖动旋转"></canvas>
+          <p class="hint">拖动旋转 · 滚轮缩放</p>
+        </div>
+      </div>
+      <div class="reading">
+        <h3>延伸阅读</h3>
+        <ul>
+          <li>
+            <a class="reading-card" href="https://search.douban.com/book/subject_search?search_text=%E6%98%8E%E5%BC%8F%E5%AE%B6%E5%85%B7%E7%A0%94%E7%A9%B6+%E7%8E%8B%E4%B8%96%E8%A5%84" target="_blank" rel="noopener noreferrer">
+              <span class="reading-book">《明式家具研究》</span>
+              <span class="reading-author">王世襄 · 著</span>
+              <p class="reading-note">中国古典家具研究奠基之作，系统梳理品类、榫卯与用材，附百余张结构线图。</p>
+              <span class="reading-link">在豆瓣读书查看 ↗</span>
+            </a>
+          </li>
+          <li>
+            <a class="reading-card" href="https://search.douban.com/book/subject_search?search_text=%E6%98%8E%E5%BC%8F%E5%AE%B6%E5%85%B7%E7%8F%8D%E8%B5%8F+%E7%8E%8B%E4%B8%96%E8%A5%84" target="_blank" rel="noopener noreferrer">
+              <span class="reading-book">《明式家具珍赏》</span>
+              <span class="reading-author">王世襄 · 著</span>
+              <p class="reading-note">收录明式家具珍品 162 件与大量局部彩图、实测图，对照实物看懂比例与木纹。</p>
+              <span class="reading-link">在豆瓣读书查看 ↗</span>
+            </a>
+          </li>
+          <li>
+            <a class="reading-card" href="https://search.douban.com/book/subject_search?search_text=%E9%B2%81%E7%8F%AD%E7%BB%8F+%E5%8D%88%E8%8D%A3" target="_blank" rel="noopener noreferrer">
+              <span class="reading-book">《鲁班经》</span>
+              <span class="reading-author">午荣 · 汇编（明）</span>
+              <p class="reading-note">现存最系统的明代木工营造与家具古籍，记述选材、器物尺寸与匠作口诀。</p>
+              <span class="reading-link">在豆瓣读书查看 ↗</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <svg class="seal-svg small" viewBox="0 0 100 100" aria-hidden="true">
+      <defs>
+        <filter id="seal-carve-footer" x="-6%" y="-6%" width="112%" height="112%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.085" numOctaves="3" seed="11" result="n" />
+          <feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+      </defs>
+      <g filter="url(#seal-carve-footer)">
+        <rect x="7" y="7" width="86" height="86" rx="5" fill="#a82e21" />
+        <g stroke="#f3ede1" stroke-width="6.8" stroke-linecap="round" stroke-linejoin="round" fill="none">
+          <path d="M 50 18 L 50 82" />
+          <path d="M 21 24 C 22 44, 35 46.5, 50 46.5 C 65 46.5, 78 44, 79 24" />
+          <path d="M 21 79 C 22 58, 35 54.5, 50 54.5 C 65 54.5, 78 58, 79 79" />
+        </g>
+        <g fill="#f3ede1" opacity="0.58">
+          <ellipse cx="10" cy="29" rx="1.6" ry="2.2" />
+          <ellipse cx="91" cy="66" rx="1.4" ry="2.0" />
+          <ellipse cx="72" cy="9" rx="2.1" ry="1.3" />
+          <ellipse cx="26" cy="91" rx="2.0" ry="1.3" />
+          <circle cx="86" cy="20" r="1.2" />
+          <circle cx="16" cy="82" r="1.3" />
+        </g>
+      </g>
+    </svg>
+    <p>认识木工 · Know Wood</p>
+    <p class="fine">插画由 AI 生成 · 内容供科普参考</p>
+  </footer>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
